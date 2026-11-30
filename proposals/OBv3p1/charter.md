@@ -28,24 +28,24 @@ contributors:
 
 The workgroup would produce Open Badges 3.1, a minor release, with CLR 2.1
 alongside and one credential transfer API shared by both. We don't rewrite
-the data model to make upgrading easy. An OB 3.0 issuer can upgrade by adding
+the data model to make upgrading easy. An Open Badges 3.0 issuer can upgrade by adding
 fields, switching a securing method, or dropping an option 3.1 narrows. Badges
 issued under 3.0 stay valid 3.0 badges, and 3.1 verifiers should keep
 accepting them. A new 3.1 context marks 3.1 badges, which may carry small new
 requirements.
 
 Open Badges 3.0 moved badges onto the W3C Verifiable Credentials Data Model.
-Since then **VCDM 2.0** has become a W3C Recommendation, OB certification has
+Since then **VCDM 2.0** has become a W3C Recommendation, Open Badges certification has
 added selective disclosure securing methods, and the VC community has published
 new status and DID method and post-quantum work items. Implementers have also
-found gaps in OB and CLR: no precise way to describe a skill claim, no clear
+found gaps in Open Badges and CLR: no precise way to describe a skill claim, no clear
 link to registries, endorsements that can't be added after issue, evidence that
 can change or become inaccessible, and duplicative APIs. Each can be fixed
 without remodeling badges, so issuers need not wait for a 4.0.
 
-## Proposed scope: OB and combined data model
+## Proposed scope: Open Badges and combined data model
 
-We clarify the scope of OB to apply to the data model for claims, enabling a
+We clarify the scope of Open Badges to apply to the data model for claims, enabling a
 clearer relationship to VCDM extensions throughout. We will point to these other
 groups' specs rather than restating them.
 
@@ -57,7 +57,7 @@ alignments become plain related links. *Open:* `Skill` or `Competency`;
 proficiency scales; reading 3.0 skill badges.
 
 **VC Data Model 2.x and JWT.** 3.1 badges are issued on VCDM 2.0 and stay
-compatible with 2.1. OB then points to each securing method's spec, such as Data
+compatible with 2.1. Open Badges then points to each securing method's spec, such as Data
 Integrity or VC-JOSE-COSE (with `EnvelopedVerifiableCredential` for nested
 credentials). No property is duplicated per method, as `endorsementJwt` was. 3.0
 JWTs remain valid 3.0 badges. *Open:* which combinations 3.1 certifies.
@@ -79,7 +79,7 @@ unlinkable disclosure. Wallet experience goes in the implementation guide.
 **Registries.** A new `sameAs` property on issuer profiles and achievements
 holds version-specific registry URLs, such as Credential Engine records; a
 `ctid` identifier type holds bare CTIDs. Verifiers should still accept badges
-without registry links. OB stays open to the forthcoming W3C Recognized
+without registry links. Open Badges stays open to the forthcoming W3C Recognized
 Entities' `recognizedIn` extension; the implementation guide explains why a link
 in a badge is not recognition. *Open:* schema.org or CTDL `sameAs`; whether 3.1
 takes on versioning.
@@ -105,7 +105,7 @@ schemas reject today. `inLanguage` and `related` stay as they are. *Open:*
 adopt this in 3.1, or wait for 4.0?
 
 **Combined credential transfer API.** A separate document, with its own
-certification, replaces the duplicated OB and CLR API sections. It covers
+certification, replaces the duplicated Open Badges and CLR API sections. It covers
 holder-authorized transfer of any W3C Verifiable Credential between services,
 including ongoing delivery the holder approves once.
 New: delete, filtering by type, holder-chosen read access, replacement
@@ -114,7 +114,7 @@ New: delete, filtering by type, holder-chosen read access, replacement
 shared envelope with the Provisioning Task Force.
 
 **Also:** an errata sweep of known contradictions, broken links and stale text
-in OB 3.0 and CLR 2.0, including the 3.0 schemas' unsigned language-map form;
+in Open Badges 3.0 and CLR 2.0, including the 3.0 schemas' unsigned language-map form;
 and implementation guidance on how employers and HR systems consume badges.
 
 ## CLR 2.1 and other groups
@@ -129,7 +129,7 @@ Provisioning Task Force** (Edu-API) owns institution-authorized transfer.
 
 ## Not in scope
 
-A new data model or other major-version change. Support for OB or CLR claims in
+A new data model or other major-version change. Support for Open Badges or CLR claims in
 other credential formats (mDL, SD-JWT VC, ACDC) is potential future work. The API
 does not bind to OID4VCI, OID4VP or VCALM; the implementation guide points to
 them as options. Achievement pathways belong to registries and CLR.
