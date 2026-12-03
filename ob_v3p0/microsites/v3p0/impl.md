@@ -4,7 +4,7 @@ category: Guide
 title: Open Badges Implementation Guide
 shortcode: OB-IMPL-30
 status: Final
-lastUpdated: 2026-06-15
+lastUpdated: 2026-12-03
 version: '3.0'
 nature: informative
 docType: guide
@@ -160,6 +160,10 @@ releases:
     docVersion: 2.1
     date: 2026-06-15
     comments: Fixed errors in OpenAPI files.
+  - version: Final Release
+    docVersion: 2.2
+    date: 2026-12-03
+    comments: Added OB3 alignment implementation guidance
 ---
 
 @standards/v3p0/impl/introduction.md
