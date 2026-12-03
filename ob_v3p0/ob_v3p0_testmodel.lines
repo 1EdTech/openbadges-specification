@@ -63,19 +63,19 @@ Package IssuerOnlyCertification TestModel Certification "t:Open Badges Issuer On
 Package IssuerCertification TestModel Certification "t:Open Badges Issuer" "d:An Open Badges Issuer that creates OpenBadgeCredentials and sends them, and the issuer's Profile, to a Host using the Open Badges API."
     CertificationRequirement required [issuer, consumer-getServiceDescription, consumer-upsertCredential, consumer-putProfile] true "t:Required capabilities" "d:The product MUST issue a valid OpenBadgeCredential and send credentials and profiles to a Host."
 
-    Suite consumer-getServiceDescription false false [consumer-getServiceDescription] "t:Service Consumer Discovery - getServiceDescription" "d:Service Consumer operations relating to Discovery - getServiceDescription operation (GET /discovery)"
+    Suite consumer-getServiceDescription false false [consumer-getServiceDescription] "t:Service Consumer- getServiceDescription" "d:Service Consumer operations relating to Discovery - getServiceDescription operation (GET /discovery)"
         Variables sharedConsumerVariables
 
         OperationTests getServiceDescription provider true Consumer Provider "t:Consumer call to getServiceDescription" "d:Fetch the Service Description Document from the conformance test system."
 
-    Suite consumer-upsertCredential false false [consumer-upsertCredential] "t:Service Consumer OpenBadgeCredentials - upsertCredential" "d:Service Consumer operations relating to OpenBadgeCredentials - upsertCredential operation (POST /credentials)"
+    Suite consumer-upsertCredential false false [consumer-upsertCredential] "t:Service Consumer - upsertCredential" "d:Service Consumer operations relating to OpenBadgeCredentials - upsertCredential operation (POST /credentials)"
         Variables sharedConsumerVariables
 
         Tests sharedOAuthConsumerWriteTests
 
         OperationTests upsertCredential provider true Consumer Provider "t:Consumer call to upsertCredential" "d:Create a valid AchievementCredential issued to the recipient conformance@1edtech.org and send it to the conformance test system."
 
-    Suite consumer-putProfile false false [consumer-putProfile] "t:Service Consumer OpenBadgeCredentials - putProfile" "d:Service Consumer operations relating to Profiles - putProfile operation (PUT /profile)"
+    Suite consumer-putProfile false false [consumer-putProfile] "t:Service Consumer - putProfile" "d:Service Consumer operations relating to Profiles - putProfile operation (PUT /profile)"
         Variables sharedConsumerVariables
 
         Tests sharedOAuthConsumerWriteTests
@@ -94,7 +94,7 @@ Package HostCertification TestModel Certification "t:Open Badges Host" "d:An Ope
     CertificationRequirement requiredProvider [provider-getServiceDescription, provider-oauth, provider-getCredentials, provider-upsertCredential, provider-getProfile, provider-putProfile] true "t:Required provider endpoints" "d:The product MUST expose ALL of the Service Provider endpoints."
     CertificationRequirement requiredConsumer [consumer-getServiceDescription, consumer-getCredentials, consumer-getProfile] true "t:Required consumer calls" "d:The product MUST call getServiceDescription, getCredentials and getProfile as a Service Consumer."
 
-    Suite provider-getServiceDescription false false [provider-getServiceDescription] "t:Service Provider Discovery - getServiceDescription" "d:Service Provider operations relating to Discovery - getServiceDescription operation (GET /discovery)"
+    Suite provider-getServiceDescription false false [provider-getServiceDescription] "t:Service Provider - getServiceDescription" "d:Service Provider operations relating to Discovery - getServiceDescription operation (GET /discovery)"
         Variables sharedProviderVariables
 
         OperationTests getServiceDescription consumer true Consumer Provider "t:Provider call to getServiceDescription" "d:Provide the Service Description Document."
@@ -113,44 +113,44 @@ Package HostCertification TestModel Certification "t:Open Badges Host" "d:An Ope
 
             Message authorization Consumer Provider request true ${AuthURL} GET "d:OAuth 2.0 Authorization"
 
-    Suite provider-getCredentials false false [provider-getCredentials] "t:Service Provider OpenBadgeCredentials - getCredentials" "d:Service Provider operations relating to OpenBadgeCredentials - getCredentials operation (GET /credentials)"
+    Suite provider-getCredentials false false [provider-getCredentials] "t:Service Provider - getCredentials" "d:Service Provider operations relating to OpenBadgeCredentials - getCredentials operation (GET /credentials)"
         Variables sharedProviderVariables
 
         OperationTests getCredentials consumer true Consumer Provider "t:Provider call to getCredentials" "d:Provide the OpenBadgeCredentials of the authenticated entity."
             TestParams [limit, offset, since]
             TestResponses [200, 401] [provider-setup]
 
-    Suite provider-upsertCredential false false [provider-upsertCredential] "t:Service Provider OpenBadgeCredentials - upsertCredential" "d:Service Provider operations relating to OpenBadgeCredentials - upsertCredential operation (POST /credentials)"
+    Suite provider-upsertCredential false false [provider-upsertCredential] "t:Service Provider - upsertCredential" "d:Service Provider operations relating to OpenBadgeCredentials - upsertCredential operation (POST /credentials)"
         Variables sharedProviderVariables
 
         OperationTests upsertCredential consumer true Consumer Provider "t:Provider call to upsertCredential" "d:Accept an AchievementCredential, creating it or replacing an existing one."
             TestResponses [200] [provider-setup]
 
-    Suite provider-getProfile false false [provider-getProfile] "t:Service Provider Profiles - getProfile" "d:Service Provider operations relating to Profiles - getProfile operation (GET /profile)"
+    Suite provider-getProfile false false [provider-getProfile] "t:Service Provider - getProfile" "d:Service Provider operations relating to Profiles - getProfile operation (GET /profile)"
         Variables sharedProviderVariables
 
         OperationTests getProfile consumer true Consumer Provider "t:Provider call to getProfile" "d:Provide the Profile of the authenticated entity."
             TestResponses [200] [provider-setup]
 
-    Suite provider-putProfile false false [provider-putProfile] "t:Service Provider Profiles - putProfile" "d:Service Provider operations relating to Profiles - putProfile operation (PUT /profile)"
+    Suite provider-putProfile false false [provider-putProfile] "t:Service Provider - putProfile" "d:Service Provider operations relating to Profiles - putProfile operation (PUT /profile)"
         Variables sharedProviderVariables
 
         OperationTests putProfile consumer true Consumer Provider "t:Provider call to putProfile" "d:Accept the Profile of the authenticated entity."
             TestResponses [200] [provider-setup]
 
-    Suite consumer-getServiceDescription false false [consumer-getServiceDescription] "t:Service Consumer Discovery - getServiceDescription" "d:Service Consumer operations relating to Discovery - getServiceDescription operation (GET /discovery)"
+    Suite consumer-getServiceDescription false false [consumer-getServiceDescription] "t:Service Consumer- getServiceDescription" "d:Service Consumer operations relating to Discovery - getServiceDescription operation (GET /discovery)"
         Variables sharedConsumerVariables
 
         OperationTests getServiceDescription provider true Consumer Provider "t:Consumer call to getServiceDescription" "d:Fetch the Service Description Document from the conformance test system."
 
-    Suite consumer-getCredentials false false [consumer-getCredentials] "t:Service Consumer OpenBadgeCredentials - getCredentials" "d:Service Consumer operations relating to OpenBadgeCredentials - getCredentials operation (GET /credentials)"
+    Suite consumer-getCredentials false false [consumer-getCredentials] "t:Service Consumer - getCredentials" "d:Service Consumer operations relating to OpenBadgeCredentials - getCredentials operation (GET /credentials)"
         Variables sharedConsumerVariables
 
         Tests sharedOAuthConsumerReadTests
 
         OperationTests getCredentials provider true Consumer Provider "t:Consumer call to getCredentials" "d:Request the OpenBadgeCredentials from the conformance test system."
 
-    Suite consumer-getProfile false false [consumer-getProfile] "t:Service Consumer Profiles - getProfile" "d:Service Consumer operations relating to Profiles - getProfile operation (GET /profile)"
+    Suite consumer-getProfile false false [consumer-getProfile] "t:Service Consumer - getProfile" "d:Service Consumer operations relating to Profiles - getProfile operation (GET /profile)"
         Variables sharedConsumerVariables
 
         Tests sharedOAuthConsumerReadTests
