@@ -1,5 +1,5 @@
 ModelExtension obtc ob 3.0
-Profile obtc ob 3.0 2026-11-05 1.0 "s:Candidate Final" "t:Open Badges 3.0 TrustEd Credential Profile" "a:Digital Credentials Project Group"
+Profile obtc ob 3.0 2026-12-03 1.0 "s:Candidate Final" "t:Open Badges 3.0 TrustEd Credential Profile" "a:Digital Credentials Project Group"
 
 Modify AchievementCredential Class
 Adapt cardinality awardedDate 1
@@ -18,3 +18,22 @@ Property resultDate DateTimeZ 1 "The date the result was achieved or recorded."
 
 Modify VerifiableCredential Class
 Adapt cardinality evidence 1..*
+
+Package IssuerOnlyCertification TestModel Certification "t:TrustEd Credential Issuer" "d:A TrustEd Credential Issuer that creates TrustEd Credentials."
+    Capability ob-tc-issuer content_provider "t:TrustEd Credential Issuer" "d:An application that creates TrustEd Credentials conforming to the Open Badges 3.0 TrustEd Credential Profile." []
+    CertificationRequirement required [ob-tc-issuer] true "t:Required capabilities" "d:The product MUST issue a valid TrustEd Credential."
+
+    Suite issuer false false [ob-tc-issuer] "t:TrustEd Credential Issuer" "d:A TrustEd Credential Issuer is an application that allows for the creation of TrustEd Credentials that conform to the TrustEd Credential Specification. The candidate platform must issue a valid credential"
+        Test issue [] true false automatic "t:Issue a valid Open Badge" "d:Create a valid TrustEd Credential and submit the issued badge to the conformance test system."
+            Artifact badge [url] "t:Badge" "d:The uploaded badge must be valid an verifiable"
+                Validation ob30tc10 inspector [TC10Inspector] error  "d:The uploaded badge must be a valid TrustEd Credential"
+
+Package DisplayerCertification TestModel Certification "t:TrustEd Credential Displayer" "d:An TrustEd Credential Displayer is an application that displays and verifies TrustEd Credentials for viewers."
+    Capability ob-tc-displayer content_consumer "t:TrustEd Credential Displayer" "d:An application that displays and verifies TrustEd Credentials for viewers." []
+
+    CertificationRequirement required [ob-tc-displayer] true "t:Required capabilities" "d:The product MUST display and verify TrustEd Credentials."
+
+    Suite displayer false false [ob-tc-displayer] "t:TrustEd Credential Displayer" "d:The candidate platform must support viewer-initiated verification of TrustEd Credentials."
+        Test display [] true false manual "t:Display and verify OpenBadgeCredentials" "d:Display and verify the TrustEd Credentials provided by the conformance test system. Some of them are invalid."
+            Artifact report [form] "t:Displayer Report" "d:Answer the questions about the credentials provided by the conformance test system."
+                Validation tcdisplay custom "d:Answer the questions about the credentials  provided by the conformance test system."
