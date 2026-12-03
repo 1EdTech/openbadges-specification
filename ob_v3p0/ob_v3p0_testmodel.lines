@@ -1,0 +1,158 @@
+// Certification test model for Open Badges 3.0.
+// This file is transcluded from ob_v3p0.lines and only adds the certification packages.
+
+Package SharedCertification TestModel
+
+    Capability issuer content_provider "t:Open Badges Issuer" "d:An application that creates OpenBadgeCredentials and delivers them to recipients, conforming to the Open Badges Specification." []
+    Capability displayer content_consumer "t:Open Badges Displayer" "d:An application that displays and verifies OpenBadgeCredentials for viewers." []
+
+    Capability provider-oauth service_provider "t:OAuth Token" "d:Register the conformance test system as a client and authorize it with an OAuth 2.0 access token." [provider-getServiceDescription]
+    Capability provider-getServiceDescription service_provider "t:getServiceDescription" "d:A product that can expose getServiceDescription (GET /discovery) to a product that conforms to Service Consumer requirements." []
+    Capability provider-getCredentials service_provider "t:getCredentials" "d:A product that can expose getCredentials (GET /credentials) to a product that conforms to Service Consumer requirements." [provider-oauth]
+    Capability provider-upsertCredential service_provider "t:upsertCredential" "d:A product that can expose upsertCredential (POST /credentials) to a product that conforms to Service Consumer requirements." [provider-oauth]
+    Capability provider-getProfile service_provider "t:getProfile" "d:A product that can expose getProfile (GET /profile) to a product that conforms to Service Consumer requirements." [provider-oauth]
+    Capability provider-putProfile service_provider "t:putProfile" "d:A product that can expose putProfile (PUT /profile) to a product that conforms to Service Consumer requirements." [provider-oauth]
+
+    Capability consumer-getServiceDescription service_consumer "t:getServiceDescription" "d:A product that can request getServiceDescription (GET /discovery) from a product that conforms to Service Provider requirements." []
+    Capability consumer-getCredentials service_consumer "t:getCredentials" "d:A product that can request getCredentials (GET /credentials) from a product that conforms to Service Provider requirements." []
+    Capability consumer-upsertCredential service_consumer "t:upsertCredential" "d:A product that can request upsertCredential (POST /credentials) from a product that conforms to Service Provider requirements." []
+    Capability consumer-getProfile service_consumer "t:getProfile" "d:A product that can request getProfile (GET /profile) from a product that conforms to Service Provider requirements." []
+    Capability consumer-putProfile service_consumer "t:putProfile" "d:A product that can request putProfile (PUT /profile) from a product that conforms to Service Provider requirements." []
+
+    Actors [Consumer, Provider]
+
+
+    VariableList sharedProviderVariables
+        Variable apiBaseUrl URI true "d:Base Path of your API endpoints. It MUST end in /ims/ob/v3p0"
+            Validation url custom "d:It must be a valid URI"
+        Variable registrationUrl URI false "d:OAuth Dynamic Client Registration url"
+        Variable scopes String false "d:Scopes provided by the OAuth provider"
+
+    VariableList sharedConsumerVariables
+        Variable apiBaseUrl URI false "d:Base Path of API endpoints in the certification suite. It MUST end in /ims/ob/v3p0"
+        Variable registrationUrl URI false "d:OAuth Dynamic Client Registration url of the certification suite"
+
+    TestList sharedOAuthConsumerReadTests
+        Test consumer-read-registration [] true false automatic "t:Register your client to use the API" "d:Register your client with the conformance test system"
+            Message registration Consumer Provider request false ${registrationUrl} POST "d:OAuth Dynamic Client Registration"
+                Validation registration custom "d:The client registration request must be valid."
+
+        Test consumer-read-setup [consumer-read-registration] true false automatic "t:OAuth authorization flow for consumer read calls" "d:Obtain an access token from the conformance test system following OAuth 2.0 authentication flow with the provided login credentials. Ensure that the right scopes are sent."
+            AuthToken providerToken OAuth2ACG provider "d:The tool has acquired an access token from the conformance test system. Ensure that the right scopes are sent."
+                Scopes [getCredentialsAcg, getProfileAcg]
+
+            Message authorization Consumer Provider request true ${AuthURL} GET "d:OAuth 2.0 Authorization"
+
+    TestList sharedOAuthConsumerWriteTests
+        Test consumer-write-registration [] true false automatic "t:Register your client to use the API" "d:Register your client with the conformance test system"
+            Message registration Consumer Provider request false ${registrationUrl} POST "d:OAuth Dynamic Client Registration"
+                Validation registration custom "d:The client registration request must be valid."
+
+        Test consumer-write-setup [consumer-write-registration] true false automatic "t:OAuth authorization flow for consumer write calls" "d:Obtain an access token from the conformance test system following OAuth 2.0 authentication flow with the provided login credentials. Ensure that the right scopes are sent."
+            AuthToken providerToken OAuth2ACG provider "d:The tool has acquired an access token from the conformance test system. Ensure that the right scopes are sent."
+                Scopes [upsertCredentialAcg, putProfileAcg]
+
+Package IssuerOnlyCertification TestModel Certification "t:Open Badges Issuer Only" "d:An Open Badges Issuer that creates OpenBadgeCredentials and delivers them to recipients, without using the Open Badges API."
+    CertificationRequirement required [issuer] true "t:Required capabilities" "d:The product MUST issue a valid OpenBadgeCredential."
+
+    Suite issuer false false [issuer] "t:Open Badges Issuer" "d:A Open Badges Issuer is an application that allows for the creation of OpenBadgeCredentials and the subsequent delivery of OpenBadgeCredentials to recipients that conform to the Open Badges Specification. The candidate platform must issue a valid baked badge and demonstrate how the badge is retrieved by the recipient"
+        Test issue [] true false automatic "t:Issue a valid Open Badge" "d:Create a valid baked 3.0 badge and issue it to the recipient conformance@imsglobal.org and submit the issued badge to the conformance test system." "https://imsglobal.org/spec/ob/v3p0/cert#issuer-tests"
+            Artifact badge [url] "t:Badge" "d:The uploaded badge must be valid an verifiable"
+                Validation ob30 inspector [OB30inspector] error  "d:The uploaded badge must be valid against OB30inspector"
+
+Package IssuerCertification TestModel Certification "t:Open Badges Issuer" "d:An Open Badges Issuer that creates OpenBadgeCredentials and sends them, and the issuer's Profile, to a Host using the Open Badges API."
+    CertificationRequirement required [issuer, consumer-getServiceDescription, consumer-upsertCredential, consumer-putProfile] true "t:Required capabilities" "d:The product MUST issue a valid OpenBadgeCredential and send credentials and profiles to a Host."
+
+    Suite consumer-getServiceDescription false false [consumer-getServiceDescription] "t:Service Consumer Discovery - getServiceDescription" "d:Service Consumer operations relating to Discovery - getServiceDescription operation (GET /discovery)"
+        Variables sharedConsumerVariables
+
+        OperationTests getServiceDescription provider true Consumer Provider "t:Consumer call to getServiceDescription" "d:Fetch the Service Description Document from the conformance test system."
+
+    Suite consumer-upsertCredential false false [consumer-upsertCredential] "t:Service Consumer OpenBadgeCredentials - upsertCredential" "d:Service Consumer operations relating to OpenBadgeCredentials - upsertCredential operation (POST /credentials)"
+        Variables sharedConsumerVariables
+
+        Tests sharedOAuthConsumerWriteTests
+
+        OperationTests upsertCredential provider true Consumer Provider "t:Consumer call to upsertCredential" "d:Create a valid AchievementCredential issued to the recipient conformance@1edtech.org and send it to the conformance test system."
+
+    Suite consumer-putProfile false false [consumer-putProfile] "t:Service Consumer OpenBadgeCredentials - putProfile" "d:Service Consumer operations relating to Profiles - putProfile operation (PUT /profile)"
+        Variables sharedConsumerVariables
+
+        Tests sharedOAuthConsumerWriteTests
+
+        OperationTests putProfile provider true Consumer Provider "t:Consumer call to putProfile" "d:Create a valid Profile and send it to the conformance test system."
+
+Package DisplayerCertification TestModel Certification "t:Open Badges Displayer" "d:An Open Badges Displayer is an application that displays and verifies OpenBadgeCredentials for viewers."
+    CertificationRequirement required [displayer] true "t:Required capabilities" "d:The product MUST display and verify OpenBadgeCredentials."
+
+    Suite displayer false false [displayer] "t:Open Badges Displayer" "d:The candidate platform must support viewer-initiated verification of OpenBadgeCredentials."
+        Test display [] true false manual "t:Display and verify OpenBadgeCredentials" "d:Display and verify the OpenBadgeCredentials provided by the conformance test system. Among them there is a valid one, an expired one and a revoked one."
+            Artifact report [form] "t:Displayer Report" "d:Answer the questions about the credentials provided by the conformance test system."
+                Validation display custom "d:Answer the questions about the credentials  provided by the conformance test system."
+
+Package HostCertification TestModel Certification "t:Open Badges Host" "d:An Open Badges Host aggregates and hosts OpenBadgeCredentials and Profiles for recipients, and exchanges them with other products using the Open Badges API."
+    CertificationRequirement requiredProvider [provider-getServiceDescription, provider-oauth, provider-getCredentials, provider-upsertCredential, provider-getProfile, provider-putProfile] true "t:Required provider endpoints" "d:The product MUST expose ALL of the Service Provider endpoints."
+    CertificationRequirement requiredConsumer [consumer-getServiceDescription, consumer-getCredentials, consumer-getProfile] true "t:Required consumer calls" "d:The product MUST call getServiceDescription, getCredentials and getProfile as a Service Consumer."
+
+    Suite provider-getServiceDescription false false [provider-getServiceDescription] "t:Service Provider Discovery - getServiceDescription" "d:Service Provider operations relating to Discovery - getServiceDescription operation (GET /discovery)"
+        Variables sharedProviderVariables
+
+        OperationTests getServiceDescription consumer true Consumer Provider "t:Provider call to getServiceDescription" "d:Provide the Service Description Document."
+            TestResponses [200]
+
+    Suite oauth-setup false false [provider-oauth] "t:OAuth setup for Open Badges Provider Certification" "d:This suite includes tests for registering the conformance test system and setting up the OAuth tokens used in the Service Provider suites."
+        Variables sharedProviderVariables
+
+        Test provider-registration [getServiceDescription-200] true false automatic "t:OAuth client registration" "d:Registration of the conformance test system as a client of your API"
+            Message registration Consumer Provider request false ${registrationUrl} POST "d:OAuth Dynamic Client Registration"
+                Validation registration custom "d:The client registration response must be valid."
+
+        Test provider-setup [provider-registration] true false automatic "t:OAuth authorization flow for provider calls" "d:Exchange of endpoint information and OAuth tokens"
+            AuthToken consumerToken OAuth2ACG consumer "d:Authorize the conformance test system with the provided login credentials. Ensure that the right scopes are sent back to the conformance test system."
+                Scopes [${scopes}]
+
+            Message authorization Consumer Provider request true ${AuthURL} GET "d:OAuth 2.0 Authorization"
+
+    Suite provider-getCredentials false false [provider-getCredentials] "t:Service Provider OpenBadgeCredentials - getCredentials" "d:Service Provider operations relating to OpenBadgeCredentials - getCredentials operation (GET /credentials)"
+        Variables sharedProviderVariables
+
+        OperationTests getCredentials consumer true Consumer Provider "t:Provider call to getCredentials" "d:Provide the OpenBadgeCredentials of the authenticated entity."
+            TestParams [limit, offset, since]
+            TestResponses [200, 401] [provider-setup]
+
+    Suite provider-upsertCredential false false [provider-upsertCredential] "t:Service Provider OpenBadgeCredentials - upsertCredential" "d:Service Provider operations relating to OpenBadgeCredentials - upsertCredential operation (POST /credentials)"
+        Variables sharedProviderVariables
+
+        OperationTests upsertCredential consumer true Consumer Provider "t:Provider call to upsertCredential" "d:Accept an AchievementCredential, creating it or replacing an existing one."
+            TestResponses [200] [provider-setup]
+
+    Suite provider-getProfile false false [provider-getProfile] "t:Service Provider Profiles - getProfile" "d:Service Provider operations relating to Profiles - getProfile operation (GET /profile)"
+        Variables sharedProviderVariables
+
+        OperationTests getProfile consumer true Consumer Provider "t:Provider call to getProfile" "d:Provide the Profile of the authenticated entity."
+            TestResponses [200] [provider-setup]
+
+    Suite provider-putProfile false false [provider-putProfile] "t:Service Provider Profiles - putProfile" "d:Service Provider operations relating to Profiles - putProfile operation (PUT /profile)"
+        Variables sharedProviderVariables
+
+        OperationTests putProfile consumer true Consumer Provider "t:Provider call to putProfile" "d:Accept the Profile of the authenticated entity."
+            TestResponses [200] [provider-setup]
+
+    Suite consumer-getServiceDescription false false [consumer-getServiceDescription] "t:Service Consumer Discovery - getServiceDescription" "d:Service Consumer operations relating to Discovery - getServiceDescription operation (GET /discovery)"
+        Variables sharedConsumerVariables
+
+        OperationTests getServiceDescription provider true Consumer Provider "t:Consumer call to getServiceDescription" "d:Fetch the Service Description Document from the conformance test system."
+
+    Suite consumer-getCredentials false false [consumer-getCredentials] "t:Service Consumer OpenBadgeCredentials - getCredentials" "d:Service Consumer operations relating to OpenBadgeCredentials - getCredentials operation (GET /credentials)"
+        Variables sharedConsumerVariables
+
+        Tests sharedOAuthConsumerReadTests
+
+        OperationTests getCredentials provider true Consumer Provider "t:Consumer call to getCredentials" "d:Request the OpenBadgeCredentials from the conformance test system."
+
+    Suite consumer-getProfile false false [consumer-getProfile] "t:Service Consumer Profiles - getProfile" "d:Service Consumer operations relating to Profiles - getProfile operation (GET /profile)"
+        Variables sharedConsumerVariables
+
+        Tests sharedOAuthConsumerReadTests
+
+        OperationTests getProfile provider true Consumer Provider "t:Consumer call to getProfile" "d:Request the Profile from the conformance test system."
