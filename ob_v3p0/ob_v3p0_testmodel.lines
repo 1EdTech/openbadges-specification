@@ -118,25 +118,25 @@ Package HostCertification TestModel Certification "t:Open Badges Host" "d:An Ope
 
         OperationTests getCredentials consumer true Consumer Provider "t:Provider call to getCredentials" "d:Provide the OpenBadgeCredentials of the authenticated entity."
             TestParams [limit, offset, since]
-            TestResponses [200, 401] [oauth-setup]
+            TestResponses [200, 401] [provider-setup]
 
     Suite provider-upsertCredential false false [provider-upsertCredential] "t:Service Provider - upsertCredential" "d:Service Provider operations relating to OpenBadgeCredentials - upsertCredential operation (POST /credentials)"
         Variables sharedProviderVariables
 
         OperationTests upsertCredential consumer true Consumer Provider "t:Provider call to upsertCredential" "d:Accept an AchievementCredential, creating it or replacing an existing one."
-            TestResponses [200] [oauth-setup]
+            TestResponses [200] [provider-setup]
 
     Suite provider-getProfile false false [provider-getProfile] "t:Service Provider - getProfile" "d:Service Provider operations relating to Profiles - getProfile operation (GET /profile)"
         Variables sharedProviderVariables
 
         OperationTests getProfile consumer true Consumer Provider "t:Provider call to getProfile" "d:Provide the Profile of the authenticated entity."
-            TestResponses [200] [oauth-setup]
+            TestResponses [200] [provider-setup]
 
     Suite provider-putProfile false false [provider-putProfile] "t:Service Provider - putProfile" "d:Service Provider operations relating to Profiles - putProfile operation (PUT /profile)"
         Variables sharedProviderVariables
 
         OperationTests putProfile consumer true Consumer Provider "t:Provider call to putProfile" "d:Accept the Profile of the authenticated entity."
-            TestResponses [200] [oauth-setup]
+            TestResponses [200] [provider-setup]
 
     Suite consumer-getServiceDescription false false [consumer-getServiceDescription] "t:Service Consumer- getServiceDescription" "d:Service Consumer operations relating to Discovery - getServiceDescription operation (GET /discovery)"
         Variables sharedConsumerVariables
