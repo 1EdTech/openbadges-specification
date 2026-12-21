@@ -33,7 +33,7 @@ Package SharedCertification TestModel
         Variable registrationUrl URI false "d:OAuth Dynamic Client Registration url of the certification suite"
 
     TestList sharedOAuthConsumerReadTests
-        Test consumer-read-registration [] true false automatic "t:Register your client to use the API" "d:Register your client with the conformance test system"
+        Test consumer-read-registration [] true false automatic "t:Register your client to use the Read API" "d:Register your client with the conformance test system"
             Message registration Consumer Provider request false ${registrationUrl} POST "d:OAuth Dynamic Client Registration"
                 Validation registration custom "d:The client registration request must be valid."
 
@@ -43,8 +43,11 @@ Package SharedCertification TestModel
 
             Message authorization Consumer Provider request true ${AuthURL} GET "d:OAuth 2.0 Authorization"
 
+    OperationTestsList sharedConsumerDiscoveryOperationTest
+        OperationTests getServiceDescription provider true Consumer Provider "t:Consumer call to getServiceDescription" "d:Fetch the Service Description Document from the conformance test system."
+
     TestList sharedOAuthConsumerWriteTests
-        Test consumer-write-registration [] true false automatic "t:Register your client to use the API" "d:Register your client with the conformance test system"
+        Test consumer-write-registration [] true false automatic "t:Register your client to use the Write API" "d:Register your client with the conformance test system"
             Message registration Consumer Provider request false ${registrationUrl} POST "d:OAuth Dynamic Client Registration"
                 Validation registration custom "d:The client registration request must be valid."
 
@@ -65,8 +68,7 @@ Package IssuerCertification TestModel Certification "t:Open Badges Issuer" "d:An
 
     Suite consumer-getServiceDescription false false [consumer-getServiceDescription] "t:Service Consumer- getServiceDescription" "d:Service Consumer operations relating to Discovery - getServiceDescription operation (GET /discovery)"
         Variables sharedConsumerVariables
-
-        OperationTests getServiceDescription provider true Consumer Provider "t:Consumer call to getServiceDescription" "d:Fetch the Service Description Document from the conformance test system."
+        Tests sharedConsumerDiscoveryOperationTest
 
     Suite consumer-upsertCredential false false [consumer-upsertCredential] "t:Service Consumer - upsertCredential" "d:Service Consumer operations relating to OpenBadgeCredentials - upsertCredential operation (POST /credentials)"
         Variables sharedConsumerVariables
@@ -104,7 +106,7 @@ Package HostCertification TestModel Certification "t:Open Badges Host" "d:An Ope
         Variables sharedProviderVariables
 
         Test provider-registration [getServiceDescription-200] true false automatic "t:OAuth client registration" "d:Registration of the conformance test system as a client of your API"
-            Message registration Consumer Provider request false ${registrationUrl} POST "d:OAuth Dynamic Client Registration"
+            Message provider-registration Consumer Provider request false ${registrationUrl} POST "d:OAuth Dynamic Client Registration"
                 Validation registration custom "d:The client registration response must be valid."
 
         Test provider-setup [provider-registration] true false automatic "t:OAuth authorization flow for provider calls" "d:Exchange of endpoint information and OAuth tokens"
@@ -141,7 +143,7 @@ Package HostCertification TestModel Certification "t:Open Badges Host" "d:An Ope
     Suite consumer-getServiceDescription false false [consumer-getServiceDescription] "t:Service Consumer- getServiceDescription" "d:Service Consumer operations relating to Discovery - getServiceDescription operation (GET /discovery)"
         Variables sharedConsumerVariables
 
-        OperationTests getServiceDescription provider true Consumer Provider "t:Consumer call to getServiceDescription" "d:Fetch the Service Description Document from the conformance test system."
+        Tests sharedConsumerDiscoveryOperationTest
 
     Suite consumer-getCredentials false false [consumer-getCredentials] "t:Service Consumer - getCredentials" "d:Service Consumer operations relating to OpenBadgeCredentials - getCredentials operation (GET /credentials)"
         Variables sharedConsumerVariables
