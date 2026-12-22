@@ -23,13 +23,13 @@ Package SharedCertification TestModel
 
 
     VariableList sharedProviderVariables
-        Variable apiBaseUrl URI true "d:Base Path of your API endpoints. It MUST end in /ims/ob/v3p0"
+        Variable apiBaseUrl URI true "d:Base URL of your API endpoints. It MUST end in /ims/ob/v3p0"
             Validation url custom "d:It must be a valid URI"
         Variable registrationUrl URI false "d:OAuth Dynamic Client Registration url"
         Variable scopes String false "d:Scopes provided by the OAuth provider"
 
     VariableList sharedConsumerVariables
-        Variable apiBaseUrl URI false "d:Base Path of API endpoints in the certification suite. It MUST end in /ims/ob/v3p0"
+        Variable apiBaseUrl URI false "d:Base URL of API endpoints in the certification suite. It MUST end in /ims/ob/v3p0"
         Variable registrationUrl URI false "d:OAuth Dynamic Client Registration url of the certification suite"
 
     TestList sharedOAuthConsumerReadTests
@@ -40,8 +40,6 @@ Package SharedCertification TestModel
         Test consumer-read-setup [consumer-read-registration] true false automatic "t:OAuth authorization flow for consumer read calls" "d:Obtain an access token from the conformance test system following OAuth 2.0 authentication flow with the provided login credentials. Ensure that the right scopes are sent."
             AuthToken providerToken OAuth2ACG provider "d:The tool has acquired an access token from the conformance test system. Ensure that the right scopes are sent."
                 Scopes [getCredentialsAcg, getProfileAcg]
-
-            Message authorization Consumer Provider request true ${AuthURL} GET "d:OAuth 2.0 Authorization"
 
     OperationTestsList sharedConsumerDiscoveryOperationTest
         OperationTests getServiceDescription provider true Consumer Provider "t:Consumer call to getServiceDescription" "d:Fetch the Service Description Document from the conformance test system."
@@ -88,7 +86,7 @@ Package DisplayerCertification TestModel Certification "t:Open Badges Displayer"
     CertificationRequirement required [displayer] true "t:Required capabilities" "d:The product MUST display and verify OpenBadgeCredentials."
 
     Suite displayer false false [displayer] "t:Open Badges Displayer" "d:The candidate platform must support viewer-initiated verification of OpenBadgeCredentials."
-        Test display [] true false manual "t:Display and verify OpenBadgeCredentials" "d:Display and verify the OpenBadgeCredentials provided by the conformance test system. Among them there is a valid one, an expired one and a revoked one."
+        Test display [] true false manual "t:Display and verify OpenBadgeCredentials" "d:Display and verify the OpenBadgeCredentials provided by the conformance test system. Among them there can be expired ones, revoked ones as well as invalid ones."
             Artifact report [form] "t:Displayer Report" "d:Answer the questions about the credentials provided by the conformance test system."
                 Validation display custom "d:Answer the questions about the credentials  provided by the conformance test system."
 
@@ -126,19 +124,19 @@ Package HostCertification TestModel Certification "t:Open Badges Host" "d:An Ope
         Variables sharedProviderVariables
 
         OperationTests upsertCredential consumer true Consumer Provider "t:Provider call to upsertCredential" "d:Accept an AchievementCredential, creating it or replacing an existing one."
-            TestResponses [200] [provider-setup]
+            TestResponses [200, 401] [provider-setup]
 
     Suite provider-getProfile false false [provider-getProfile] "t:Service Provider - getProfile" "d:Service Provider operations relating to Profiles - getProfile operation (GET /profile)"
         Variables sharedProviderVariables
 
         OperationTests getProfile consumer true Consumer Provider "t:Provider call to getProfile" "d:Provide the Profile of the authenticated entity."
-            TestResponses [200] [provider-setup]
+            TestResponses [200, 401] [provider-setup]
 
     Suite provider-putProfile false false [provider-putProfile] "t:Service Provider - putProfile" "d:Service Provider operations relating to Profiles - putProfile operation (PUT /profile)"
         Variables sharedProviderVariables
 
         OperationTests putProfile consumer true Consumer Provider "t:Provider call to putProfile" "d:Accept the Profile of the authenticated entity."
-            TestResponses [200] [provider-setup]
+            TestResponses [200, 401] [provider-setup]
 
     Suite consumer-getServiceDescription false false [consumer-getServiceDescription] "t:Service Consumer- getServiceDescription" "d:Service Consumer operations relating to Discovery - getServiceDescription operation (GET /discovery)"
         Variables sharedConsumerVariables
