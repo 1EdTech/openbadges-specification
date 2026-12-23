@@ -24,7 +24,7 @@ Package IssuerOnlyCertification TestModel Certification "t:TrustEd Credential Is
     CertificationRequirement required [ob-tc-issuer] true "t:Required capabilities" "d:The product MUST issue a valid TrustEd Credential."
 
     Suite issuer false false [ob-tc-issuer] "t:TrustEd Credential Issuer" "d:A TrustEd Credential Issuer is an application that allows for the creation of TrustEd Credentials that conform to the TrustEd Credential Specification. The candidate platform MUST demonstrate that it can create and issue a conformant TrustEd Credential."
-        Test tc-issue [] true false automatic "t:Issue a valid Open Badge" "d:Create a valid TrustEd Credential and submit the issued badge to the conformance test system."
+        Test tc-issue [] true false automatic "t:Issue a TrustEd Credentials with all of the RECOMMENDED fields" "d:Create a TrustEd Credential with all of the RECOMMENDED fields and submit the issued badge to the conformance test system."
             Artifact badge [url] "t:Badge" "d:The uploaded badge must be valid an verifiable"
                 Validation ob30tc10 inspector [TrustedCredentials10Inspector] error  "d:The uploaded badge must be a valid TrustEd Credential"
                 Validation ob30tc10required custom "d:Candidate platforms MUST show that they're capable of producing TrustEd Credentials with all of the RECOMMENDED fields"
