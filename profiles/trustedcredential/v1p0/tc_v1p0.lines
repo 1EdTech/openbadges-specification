@@ -24,10 +24,10 @@ Package IssuerOnlyCertification TestModel Certification "t:TrustEd Credential Is
     CertificationRequirement required [ob-tc-issuer] true "t:Required capabilities" "d:The product MUST issue a valid TrustEd Credential."
 
     Suite issuer false false [ob-tc-issuer] "t:TrustEd Credential Issuer" "d:A TrustEd Credential Issuer is an application that allows for the creation of TrustEd Credentials that conform to the TrustEd Credential Specification. The candidate platform MUST demonstrate that it can create and issue a conformant TrustEd Credential."
-        Test tc-issue [] true false automatic "t:Issue a TrustEd Credentials with all of the RECOMMENDED fields" "d:Create a TrustEd Credential with all of the RECOMMENDED fields and submit the issued badge to the conformance test system."
-            Artifact badge [url] "t:Badge" "d:The uploaded badge must be valid an verifiable"
-                Validation ob30tc10 inspector [TrustedCredentials10Inspector] error  "d:The uploaded badge must be a valid TrustEd Credential"
-                Validation ob30tc10required custom "d:Candidate platforms MUST show that they're capable of producing TrustEd Credentials with all of the RECOMMENDED fields"
+        Test tc-issue [] true false automatic "t:Issue a TrustEd Credentials with all of the recommended fields" "d:Create a TrustEd Credential with all of the recommended fields and submit the issued badge to the conformance test system."
+            Artifact badge [url] "t:Badge" "d:The uploaded credential must be a valid TrustEd Credential. Candidate platforms MUST show that they're capable of producing TrustEd Credentials with all of the recommended fields"
+                Validation ob30tc10 inspector [TrustedCredentials10Inspector] error  "d:The uploaded credential must be a valid TrustEd Credential"
+                Validation ob30tc10required custom "d:Candidate platforms MUST show that they're capable of producing TrustEd Credentials with all of the recommended fields"
 
 Package DisplayerCertification TestModel Certification "t:TrustEd Credential Displayer" "d:An TrustEd Credential Displayer is an application that displays and verifies TrustEd Credentials for viewers."
     Capability ob-tc-displayer content_consumer "t:TrustEd Credential Displayer" "d:An application that displays and verifies TrustEd Credentials for viewers." []
