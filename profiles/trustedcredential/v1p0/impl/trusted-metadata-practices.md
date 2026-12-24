@@ -13,7 +13,7 @@ The [[[OB-30]]] supports rich metadata that enables learners, employers, educati
 
 The [[[OB-TC-10]]] defines additional requirements and recommendations for inclusion of specific Open Badges 3.0 metadata properties. The following guidance describes recommended practices for populating TrustEd Credential metadata in ways that improve transparency, interoperability, portability, machine readability, and trust.
 
-This implementation guidance does not define the normative conformance requirements for the [[[OB-TCP-10]]]. Implementers should refer to the TrustEd Credential Profile specification for required properties and conformance expectations.
+This implementation guidance does not define the normative conformance requirements for the [[[OB-TC-10]]]. Implementers should refer to the TrustEd Credential Profile specification for required properties and conformance expectations.
 
 Issuers implementing the TrustEd Credential Profile are encouraged to structure credential metadata in ways that:
 
